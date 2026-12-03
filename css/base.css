@@ -1,0 +1,89 @@
+@font-face{font-family:"Gilda";src:url(../fonts/gilda.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Mulish";src:url(../fonts/mulish-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mulish";src:url(../fonts/mulish-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Mulish";src:url(../fonts/mulish-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Homemade";src:url(../fonts/homemade.woff2) format("woff2");font-display:swap}
+
+:root{
+  --marino:#102f4e;      /* Marino: el de sus placas */
+  --papel:#ebe8e3;       /* Papel: fondo de sus posts */
+  --postal:#f7f5f1;      /* Postal: blanco cálido */
+  --caramelo:#a8683f;    /* Caramelo: el marco de las estampillas del desayuno */
+  --arena:#d9cbb4;       /* Arena */
+  --tinta:#0b2238;
+  --pad:clamp(20px,4.6vw,76px);
+  --aire:clamp(72px,10vw,150px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+body{font-family:"Mulish",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--marino);background:var(--papel);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+.caps{text-transform:uppercase;letter-spacing:.32em;font-size:13px;font-weight:600}
+.gilda{font-family:"Gilda",Georgia,serif;font-weight:400}
+
+/* ---------- estampilla perforada (el marco de su logo) ---------- */
+.perf{--r:8px;--s:26px;
+  -webkit-mask:radial-gradient(circle at 50% 0,#0000 var(--r),#000 calc(var(--r) + .6px)) top/var(--s) 51% round no-repeat,
+               radial-gradient(circle at 50% 100%,#0000 var(--r),#000 calc(var(--r) + .6px)) bottom/var(--s) 51% round no-repeat;
+          mask:radial-gradient(circle at 50% 0,#0000 var(--r),#000 calc(var(--r) + .6px)) top/var(--s) 51% round no-repeat,
+               radial-gradient(circle at 50% 100%,#0000 var(--r),#000 calc(var(--r) + .6px)) bottom/var(--s) 51% round no-repeat}
+.perf>.perf-y{width:100%;height:100%;
+  -webkit-mask:radial-gradient(circle at 0 50%,#0000 var(--r),#000 calc(var(--r) + .6px)) left/51% var(--s) no-repeat round,
+               radial-gradient(circle at 100% 50%,#0000 var(--r),#000 calc(var(--r) + .6px)) right/51% var(--s) no-repeat round;
+          mask:radial-gradient(circle at 0 50%,#0000 var(--r),#000 calc(var(--r) + .6px)) left/51% var(--s) no-repeat round,
+               radial-gradient(circle at 100% 50%,#0000 var(--r),#000 calc(var(--r) + .6px)) right/51% var(--s) no-repeat round}
+
+/* ---------- botón: placa perforada (las de "Desayuno", "Almuerzo") ---------- */
+.placa{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px;color:var(--postal);font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;isolation:isolate}
+.placa::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--marino);
+  --r:5px;--s:16px;
+  -webkit-mask:radial-gradient(circle at 50% 0,#0000 var(--r),#000 calc(var(--r) + .6px)) top/var(--s) 51% round no-repeat,radial-gradient(circle at 50% 100%,#0000 var(--r),#000 calc(var(--r) + .6px)) bottom/var(--s) 51% round no-repeat;
+          mask:radial-gradient(circle at 50% 0,#0000 var(--r),#000 calc(var(--r) + .6px)) top/var(--s) 51% round no-repeat,radial-gradient(circle at 50% 100%,#0000 var(--r),#000 calc(var(--r) + .6px)) bottom/var(--s) 51% round no-repeat;
+  transition:transform .35s var(--ease)}
+.placa::after{content:"";position:absolute;inset:6px 8px;border:1px solid rgba(247,245,241,.45);z-index:-1;pointer-events:none}
+.placa svg{width:22px;height:22px;transition:transform .45s var(--ease)}
+@media (hover:hover){.placa:hover::before{transform:rotate(-1.5deg) scale(1.03)}.placa:hover svg{transform:rotate(-14deg)}}
+.placa:active::before{transform:scale(.97)}
+.placa--clara{color:var(--marino)}
+.placa--clara::before{background:var(--postal)}
+.placa--clara::after{border-color:rgba(16,47,78,.35)}
+.link{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--ease)}
+@media (hover:hover){.link:hover{background-size:0 1px;background-position:100% 100%}}
+
+/* ---------- matasellos ---------- */
+.matasellos{position:absolute;pointer-events:none;color:var(--marino)}
+.matasellos svg{width:100%;height:auto;overflow:visible}
+
+/* ---------- intro: el sello que estampa ---------- */
+.intro{display:none}
+.con-intro .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--papel);animation:introSalida .01s linear 5s forwards}
+.con-intro body{overflow:hidden}
+.intro__sello{width:min(56vw,300px);color:var(--marino);opacity:0;transform:scale(1.7) rotate(-24deg);filter:blur(3px)}
+.intro.go .intro__sello{animation:estampa .55s cubic-bezier(.3,1.4,.5,1) .15s forwards}
+.intro.go .intro__sello .ondas path{stroke-dasharray:420;stroke-dashoffset:420;animation:trazo .6s var(--ease) .65s forwards}
+.intro.fuera{animation:salida .7s var(--ease) forwards}
+@keyframes estampa{0%{opacity:0;transform:scale(1.7) rotate(-24deg);filter:blur(3px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(-8deg);filter:blur(0)}}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@keyframes salida{to{opacity:0;visibility:hidden}}
+@keyframes introSalida{to{opacity:0;visibility:hidden}}
+
+/* entradas: se estampan */
+.est{opacity:0;transform:scale(1.08) rotate(var(--g,-2deg));transition:opacity .5s ease calc(var(--d,0)*80ms),transform .6s cubic-bezier(.3,1.35,.5,1) calc(var(--d,0)*80ms)}
+.listo header .est,.visto .est,.est.visto{opacity:1;transform:none}
+.sube{opacity:0;transform:translateY(22px);transition:opacity .6s ease calc(var(--d,0)*80ms),transform .7s var(--ease) calc(var(--d,0)*80ms)}
+.listo header .sube,.visto .sube,.sube.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.est,.sube{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* foto con loader */
+.ft{position:relative;overflow:hidden;background:linear-gradient(110deg,#ddd8d0 30%,#e8e4de 50%,#ddd8d0 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite}
+.ft.cargo{animation:none;background:#ddd8d0}
+.ft img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.ft img.ok{opacity:1}
+@keyframes shimmer{to{background-position:-300% 0}}
+
+.pie-credito{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:13px;background:var(--marino);color:rgba(247,245,241,.75)}
+.pie-credito a{color:var(--postal)}

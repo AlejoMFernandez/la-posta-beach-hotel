@@ -1,0 +1,174 @@
+/* ================= HERO A · la estampilla ================= */
+.ha{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(14px,2.4vh,26px);padding:calc(22px + env(safe-area-inset-top)) var(--pad) calc(24px + env(safe-area-inset-bottom));background:var(--papel);overflow:clip}
+.ha__top{display:flex;justify-content:center}
+.ha__logo{width:min(46vw,190px);height:auto;color:var(--marino)}
+.ha__centro{position:relative;display:grid;place-items:center;min-height:0}
+.ha__sello{position:relative;width:100%;height:100%;max-height:calc(100svh - 300px);min-height:360px;--g:-3deg}
+.ha .stamp{position:absolute;inset:0;background:var(--marino);--r:9px;--s:28px}
+.stamp__in{position:absolute;inset:16px}
+.stamp__foto{position:absolute;inset:0}
+.stamp__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .9s ease,transform 6.5s linear}
+.stamp__foto img.on{opacity:1;transform:scale(1)}
+.stamp__foto.ft img:not(.on){opacity:0}
+.stamp__foto img.sale{opacity:0;transition:opacity .9s ease .2s}
+.stamp__chip{position:absolute;left:14px;bottom:14px;z-index:2;background:var(--postal);color:var(--marino);padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;min-height:36px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px)}
+.stamp__chip b{font-family:"Gilda";font-weight:400;letter-spacing:.06em;font-size:15px}
+.stamp__chip span{transition:opacity .4s}
+.ha .matasellos{width:250px;right:-40px;top:-46px;transform:rotate(-8deg);z-index:3;color:var(--marino)}
+.ha .matasellos.sobre-papel{color:var(--marino)}
+.ha__pie{display:grid;gap:14px;justify-items:start}
+.ha__lema{font-size:clamp(28px,7.4vw,34px);line-height:1.12;max-width:15ch}
+.ha__lugar{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;opacity:.8}
+
+/* celu: estampilla vertical */
+@media (max-width:767px){
+  .ha .matasellos{width:220px;right:-86px;top:-6px}
+  .stamp__in{inset:12px}
+  .ha .stamp{--r:7px;--s:22px}
+  .ha__sello{max-height:none;min-height:300px}
+}
+@media (min-width:768px){
+  .ha{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:34px}
+  .ha__logo{width:200px}
+  .ha__sello{width:min(100%,calc((100svh - 300px) * 1.5),1060px);aspect-ratio:3/2;height:auto;max-height:calc(100svh - 300px)}
+  .ha .matasellos{width:min(26vw,360px);right:calc(-1 * min(12vw,190px));top:-70px}
+  .ha__pie{grid-template-columns:1fr auto;align-items:end;max-width:1320px;margin:0 auto;width:100%}
+  .ha__lema{font-size:clamp(30px,2.9vw,44px);max-width:none}
+  .ha__pie .placa{grid-row:1/3;grid-column:2}
+}
+
+/* entrada del hero A */
+.ha .stamp-wrap{position:absolute;inset:0;transform:scale(.86) rotate(-6deg)}
+.listo .ha .stamp-wrap{animation:pega .8s cubic-bezier(.3,1.3,.5,1) .05s forwards}
+@keyframes pega{to{transform:rotate(-1.2deg)}}
+.ha .matasellos{opacity:0}
+.listo .ha .matasellos{animation:sellar .45s cubic-bezier(.3,1.5,.5,1) .6s forwards}
+.ha .matasellos.re{animation:resellar .5s cubic-bezier(.3,1.5,.5,1) forwards!important}
+@keyframes sellar{0%{opacity:0;transform:scale(1.6) rotate(-26deg)}100%{opacity:.92;transform:scale(1) rotate(-8deg)}}
+@keyframes resellar{0%{opacity:.92;transform:scale(1) rotate(-8deg)}40%{opacity:.35;transform:scale(1.25) rotate(-14deg)}100%{opacity:.92;transform:scale(1) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.ha .stamp-wrap{opacity:1;transform:none}.ha .matasellos{opacity:.92}}
+
+/* ================= HERO B · el pliego ================= */
+.hb{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,2vh,24px);padding:calc(26px + env(safe-area-inset-top)) var(--pad) calc(26px + env(safe-area-inset-bottom));background:var(--marino);color:var(--postal);overflow:clip}
+.hb__top{display:flex;justify-content:center}
+.hb__logo{width:min(70vw,300px);color:var(--postal)}
+.hb__abanico{position:relative;min-height:0;display:grid;place-items:center}
+.hb__mesa{position:relative;width:min(100%,900px);height:100%;min-height:340px}
+.hb .sb{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:3/4;background:var(--postal);--r:7px;--s:22px;
+  transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--rot)) scale(var(--sc));transition:transform .9s cubic-bezier(.3,1.15,.45,1),filter .6s;z-index:var(--z)}
+.hb .sb .stamp__in{inset:12px}
+.hb .sb img{width:100%;height:100%;object-fit:cover}
+.hb .sb[data-pos="0"]{--x:0px;--rot:-1.5deg;--sc:1;--z:3}
+.hb .sb[data-pos="1"]{--x:calc(var(--w) * .62);--rot:8deg;--sc:.84;--z:2;filter:brightness(.82)}
+.hb .sb[data-pos="2"]{--x:calc(var(--w) * -.62);--rot:-9deg;--sc:.84;--z:1;filter:brightness(.82)}
+.hb .sb{--w:min(64vw,calc((100svh - 400px) * .75))}
+.hb .matasellos{width:min(36vw,150px);z-index:5;left:50%;top:50%;transform:translate(10%,-118%) rotate(-8deg);color:var(--marino);opacity:0}
+.hb__pie{display:grid;gap:14px;justify-items:start}
+.hb__lema{font-size:clamp(28px,7.4vw,34px);line-height:1.12;max-width:16ch}
+.hb__lugar{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;opacity:.85}
+@media (min-width:768px){
+  .hb .sb{--w:min(26vw,calc((100svh - 330px) * .75),420px)}
+  .hb .sb[data-pos="1"]{--x:calc(var(--w) * .78)}
+  .hb .sb[data-pos="2"]{--x:calc(var(--w) * -.78)}
+  .hb .matasellos{width:min(15vw,200px);transform:translate(28%,-122%) rotate(-8deg)}
+  .hb__logo{width:min(36vw,380px)}
+  .hb__pie{grid-template-columns:1fr auto;align-items:end;max-width:1320px;margin:0 auto;width:100%}
+  .hb__lema{font-size:clamp(30px,2.9vw,44px);max-width:none}
+  .hb__pie .placa{grid-row:1/3;grid-column:2}
+}
+.hb .sb-wrap{position:absolute;inset:0}
+.listo .hb .sb-wrap{animation:aparece .01s .05s forwards}
+.listo .hb .sb{animation:pegaB .75s cubic-bezier(.3,1.3,.5,1) backwards}
+.listo .hb .sb[data-pos="2"]{animation-delay:.05s}.listo .hb .sb[data-pos="1"]{animation-delay:.18s}.listo .hb .sb[data-pos="0"]{animation-delay:.32s}
+@keyframes aparece{to{opacity:1}}
+@keyframes pegaB{from{transform:translate(-50%,-50%) translateX(var(--x)) rotate(calc(var(--rot) - 14deg)) scale(1.25)}}
+.listo .hb .matasellos{animation:sellarB .45s cubic-bezier(.3,1.5,.5,1) .85s forwards}
+.hb .matasellos.re{animation:resellarB .5s cubic-bezier(.3,1.5,.5,1) forwards!important}
+@keyframes sellarB{0%{opacity:0;scale:1.6;rotate:-18deg}100%{opacity:.92;scale:1;rotate:0deg}}
+@keyframes resellarB{0%{opacity:.92}40%{opacity:.3;scale:1.25;rotate:-6deg}100%{opacity:.92;scale:1;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.hb .sb-wrap{opacity:1}.hb .matasellos{opacity:.92}}
+
+/* ================= WOW · el correo de La Posta ================= */
+.correo{overflow-x:clip;padding:var(--aire) var(--pad);display:grid;justify-items:center;gap:clamp(18px,3vh,30px);background:var(--papel)}
+.correo__cab{text-align:center;display:grid;gap:10px;max-width:720px}
+.correo__cab h2{font-size:clamp(28px,4.2vw,52px);line-height:1.1}
+.correo__cab p.hint{font-size:16px;opacity:.85}
+
+.postal{position:relative;width:min(100%,1000px,max(700px,calc((100svh - 360px) * 1.62)));aspect-ratio:1.62;display:grid;grid-template-columns:1.18fr 1fr;background:var(--postal);box-shadow:0 1px 0 rgba(16,47,78,.08),0 24px 50px -24px rgba(16,47,78,.45);transition:box-shadow .3s,transform .3s}
+.postal.apunta{box-shadow:0 0 0 3px var(--caramelo),0 30px 60px -24px rgba(16,47,78,.5);transform:scale(1.01)}
+.postal__frente{position:relative;margin:14px 0 14px 14px;overflow:hidden;background:var(--marino)}
+.postal__frente .ft{position:absolute;inset:0}
+.postal__frente .ft img{transform:scale(1.06);transition:opacity .5s ease,transform .9s var(--ease)}
+.postal__frente .ft img.ok{transform:none}
+.saludos{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--postal);text-align:center;padding:24px;transition:opacity .5s}
+.saludos svg{width:92px}
+.saludos p{font-family:"Gilda";font-size:clamp(24px,3vw,40px);line-height:1.1}
+.saludos small{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.postal.con .saludos{opacity:0;pointer-events:none}
+.postal__dorso{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;gap:10px;padding:22px 24px 22px 26px;border-left:1px solid rgba(16,47,78,.18);margin:14px 0}
+.postal__sellobox{justify-self:end;position:relative;width:92px;aspect-ratio:4/5;border:1.5px dashed rgba(16,47,78,.45);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;line-height:1.3;color:rgba(16,47,78,.75)}
+.postal__sellobox .pegada{position:absolute;inset:-4px;background:var(--postal);opacity:0;transform:scale(1.3) rotate(-10deg)}
+.postal__sellobox .pegada.on{animation:pegada .5s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes pegada{to{opacity:1;transform:rotate(3deg)}}
+.pegada .stamp__in{inset:7px}
+.pegada{--r:4px;--s:13px}
+.pegada img{width:100%;height:100%;object-fit:cover}
+.postal .matasellos{width:210px;right:40px;top:8px;opacity:0;color:var(--marino)}
+.postal .matasellos.on{animation:sellarP .45s cubic-bezier(.3,1.5,.5,1) .35s forwards}
+@keyframes sellarP{0%{opacity:0;transform:scale(1.6) rotate(-24deg)}100%{opacity:.88;transform:scale(1) rotate(-7deg)}}
+.postal__titulo{font-size:clamp(22px,2.1vw,29px);line-height:1.15;height:2.3em;overflow:hidden;display:flex;align-items:flex-end}
+.postal__msj{font-family:"Homemade";font-size:clamp(15px,1.35vw,19px);line-height:1.75;color:#1d3f63;height:calc(1.75em * 4);overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.postal__para{display:grid;gap:8px;font-size:14px}
+.postal__para span{display:block;border-bottom:1px solid rgba(16,47,78,.25);padding-bottom:4px;min-height:1.6em}
+.postal__para b{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-right:8px}
+.postal .cambia{transition:opacity .3s ease,transform .4s var(--ease)}
+.postal .cambia.out{opacity:0;transform:translateY(6px)}
+
+.pliego{display:flex;gap:16px;justify-content:center;padding:6px 2px 4px;max-width:100%}
+.sello{position:relative;width:104px;flex:none;display:grid;gap:8px;justify-items:center;cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sello .perf{width:104px;aspect-ratio:4/5;background:var(--postal);--r:5px;--s:15px;filter:drop-shadow(0 6px 10px rgba(16,47,78,.18));transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.sello .stamp__in{inset:8px}
+.sello img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.sello span{font-size:14px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.sello:nth-child(odd) .perf{transform:rotate(-2deg)}.sello:nth-child(even) .perf{transform:rotate(2deg)}
+@media (hover:hover){.sello:hover .perf{transform:translateY(-6px) rotate(-4deg)}}
+.sello.usado .perf{opacity:.28}
+.sello.usado::after{content:"Pegada";position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--marino);color:var(--postal);padding:4px 8px;white-space:nowrap}
+.sello:focus-visible{outline:2px solid var(--caramelo);outline-offset:6px}
+.fantasma{position:fixed;z-index:60;pointer-events:none;width:104px;aspect-ratio:4/5;background:var(--postal);--r:5px;--s:15px;filter:drop-shadow(0 16px 20px rgba(16,47,78,.35));transform-origin:center}
+.fantasma .stamp__in{inset:8px}
+.fantasma img{width:100%;height:100%;object-fit:cover}
+.correo__acc{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center}
+
+@media (max-width:767px){
+  .correo{padding-top:56px;padding-bottom:56px;gap:14px}
+  .correo__cab h2{font-size:25px}
+  .correo__cab p.hint{font-size:15px}
+  .correo__cab .caps{font-size:12px}
+  .postal{width:100%;aspect-ratio:auto;grid-template-columns:1fr;grid-template-rows:180px auto}
+  .postal__frente{margin:10px 10px 0}
+  .postal__dorso{border-left:0;border-top:1px solid rgba(16,47,78,.18);margin:10px 10px 0;padding:14px 4px 16px;grid-template-rows:auto auto auto;grid-template-columns:1fr auto;gap:8px 12px}
+  .postal__sellobox{grid-column:2;grid-row:1/3;width:70px}
+  .postal__titulo{grid-column:1;grid-row:1;font-size:22px;height:2.3em}
+  .postal__msj{grid-column:1/3;grid-row:3;font-size:15px;height:calc(1.75em * 4)}
+  .postal__para{grid-column:1;grid-row:2}
+  .postal__para span:nth-child(2){display:none}
+  .postal .matasellos{width:200px;right:-128px;top:-22px}
+  .saludos p{font-size:26px}
+  .pliego{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;width:calc(100% + 2 * var(--pad));margin:0 calc(-1 * var(--pad));padding:8px var(--pad) 6px;gap:12px}
+  .pliego::-webkit-scrollbar{display:none}
+  .sello{width:80px;scroll-snap-align:start}
+  .sello .perf{width:80px}
+  .fantasma{width:80px}
+}
+@media (min-width:768px) and (max-width:1099px){.pliego{flex-wrap:wrap;max-width:760px}}
+
+@media (max-width:767px){
+  .placa{padding:0 22px;letter-spacing:.14em;font-size:13px}
+  .ha__lugar,.hb__lugar{letter-spacing:.16em;font-size:12.5px}
+}
+
+.wa-ico{width:20px;height:20px;flex:none}
+@media (max-width:767px){.correo__acc{flex-wrap:nowrap;gap:18px}.solo-desk{display:none}}
+
+.postal__frente .ft{background:var(--marino);animation:none}
