@@ -1,4 +1,4 @@
-import { svgLogo, svgMatasellos, cargarFotos, intro, entradas, esperarImg } from './comun.js';
+import { svgLogo, svgMatasellos, svgCrab, cargarFotos, entradas, esperarImg } from './comun.js';
 import { correo } from './correo.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -27,7 +27,22 @@ if (hb) {
 }
 
 cargarFotos();
-intro(esperarImg(primera)).then(entradas);
+/* intro: el logo se arma grande en el centro, sube, la estampilla del frente se pega, cae el matasellos y se abre el pliego */
+(async () => {
+  const fin = () => { H.classList.remove('con-intro', 'i0', 'i1', 'i2', 'i3'); H.classList.add('listo'); entradas(); };
+  if (!H.classList.contains('con-intro')) { H.classList.add('listo'); entradas(); return; }
+  const r = celu() ? .8 : 1;
+  const espera = (ms) => new Promise(ok => setTimeout(ok, ms * r));
+  await Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 900))]);
+  await espera(60);
+  H.classList.replace('i0', 'i1');            // se arma el logo
+  await Promise.all([espera(950), Promise.race([esperarImg(primera), new Promise(ok => setTimeout(ok, 1400))])]);
+  H.classList.replace('i1', 'i2');            // el logo sube y se pega la estampilla
+  await espera(760);
+  H.classList.replace('i2', 'i3');            // matasellos
+  await espera(560);
+  fin();                                      // se abre el pliego
+})();
 const wow = $('.correo');
 if (wow) correo(wow);
 
@@ -131,6 +146,7 @@ arrastre(vPista, visor);
 $('[data-visor-fechas]', visor).addEventListener('click', () => { visor.close(); abrirFechas(vHab); });
 
 /* ---------- habitaciones: carrusel tipo Booking ---------- */
+const VISOR_HAB = {};
 $$('[data-car]').forEach(car => {
   const pista = $('[data-pista]', car), total = Number(car.dataset.total);
   const dots = $$('.car__dots i', car), num = $('[data-i]', car);
@@ -154,6 +170,7 @@ $$('[data-car]').forEach(car => {
   arrastre(pista, car);
   const fotos = $$('img', pista).map(im => ({ grande: (im.getAttribute('src') || im.dataset.src).replace('-800.webp', '-1400.webp'), alt: im.alt, w: im.width, h: im.height }));
   const abrirVisorHab = (i) => verFotos(fotos, i, car.dataset.nombre, hab);
+  VISOR_HAB[hab] = abrirVisorHab;
   pista.addEventListener('click', () => abrirVisorHab(indice(pista)));
   $$('[data-grande]', car.closest('.hab')).forEach(b => b.addEventListener('click', () => abrirVisorHab(0)));
   marcar();
@@ -301,6 +318,7 @@ function elegirHab(k) {
 }
 $$('.fh', dlg).forEach(b => b.addEventListener('click', () => { if (b.dataset.hab !== st.hab) elegirHab(b.dataset.hab); }));
 $('[data-otra]', dlg).addEventListener('click', reiniciar);
+$('[data-ver-hab]', dlg).addEventListener('click', () => { const k = st.hab; dlg.close(); VISOR_HAB[k]?.(0); });
 
 function abrirFechas(k) {
   elegirHab(k && HABS[k] ? k : st.hab);
@@ -321,7 +339,7 @@ const ioF = new IntersectionObserver(es => es.forEach(e => { vis[e.target.datase
 const zona = (el, z) => { if (el) { el.dataset.zona = z; ioF.observe(el); } };
 zona(hb, 'hero'); zona($('.habs__grilla'), 'habs'); zona($('.pie'), 'pie');
 // sobre los botones del WOW se esconde solo si quedarían tapados (franja de abajo de la pantalla)
-const zonasTapables = () => $$(innerWidth >= 768 ? '.correo__acc, .hab, .filtro, .pliego, .postal' : '.correo__acc, .hab__acc, .filtro, .pliego, .postal');
+const zonasTapables = () => $$(innerWidth >= 768 ? '.correo__acc, .hab, .filtro, .pliego, .postal, .mos, .galeria__todas, .mapa, .llegar__acc' : '.correo__acc, .hab__acc, .filtro, .pliego, .postal, .galeria__lugares, .galeria__todas, .llegar__acc');
 function tapaWow() {
   const fr = fijo.getBoundingClientRect(), x0 = innerWidth / 2 - 140, x1 = innerWidth / 2 + 140, dentro = innerWidth < 768;
   return zonasTapables().some(a => { const r = a.getBoundingClientRect(); const enX = dentro ? (r.right > x0 && r.left < x1) : (r.right > innerWidth - 260); return enX && r.top < innerHeight - 4 && r.bottom > innerHeight - 120; });
@@ -336,3 +354,55 @@ if (fila && pasos.length) fila.addEventListener('scroll', () => requestAnimation
   const i = Math.min(pasos.length - 1, Math.round(fila.scrollLeft / w));
   pasos.forEach((p, k) => p.classList.toggle('on', k === i));
 }), { passive: true });
+
+
+/* ---------- galería de la casa, por lugar ---------- */
+const GAL = window.GAL || {};
+const NOMBRES = { playa: 'La playa', dandy: 'Deck y Dandy', casa: 'La casa', desayuno: 'Desayuno', atardecer: 'Atardeceres' };
+const mos = $('[data-mos]'), todas = $('[data-gal-todas]');
+let lugar = 'playa';
+const fotosLugar = (k) => (GAL[k] || []).map(([w, h], i) => ({ chica: `img/g/${k}-${String(i + 1).padStart(2, '0')}-700.webp`, grande: `img/g/${k}-${String(i + 1).padStart(2, '0')}-1600.webp`, alt: `${NOMBRES[k]}, foto ${i + 1}`, w, h }));
+function pintarGaleria(k, animar) {
+  const fs = fotosLugar(k);
+  const poner = () => {
+    mos.innerHTML = fs.map((f, i) => `<figure data-i="${i}"><img src="${f.chica}" alt="${f.alt}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" draggable="false">${i === 4 && fs.length > 5 ? `<span class="mas">+${fs.length - 5}</span>` : ''}</figure>`).join('');
+    $$('img', mos).forEach(img => { const ok = () => { img.classList.add('ok'); img.parentElement.classList.add('cargo'); }; if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok, { once: true }); });
+    todas.textContent = `Ver las ${fs.length} fotos de ${NOMBRES[k].toLowerCase()}`;
+    mos.scrollLeft = 0;
+    mos.classList.remove('cambia');
+  };
+  if (animar) { mos.classList.add('cambia'); setTimeout(poner, 230); } else poner();
+}
+if (mos) {
+  pintarGaleria(lugar, false);
+  $$('[data-lugar]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lugar === lugar) return;
+    lugar = b.dataset.lugar;
+    $$('[data-lugar]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    pintarGaleria(lugar, true);
+  }));
+  mos.addEventListener('click', (e) => { const f = e.target.closest('figure'); if (f) verFotos(fotosLugar(lugar), Number(f.dataset.i), NOMBRES[lugar], null); });
+  todas.addEventListener('click', () => verFotos(fotosLugar(lugar), 0, NOMBRES[lugar], null));
+  arrastre(mos, mos);
+}
+
+/* ---------- cómo llegar: mapa con el pin de La Posta, anclado al hotel ---------- */
+const mapa = $('[data-mapa]');
+if (mapa) {
+  const P = [-34.915853, -54.857928];
+  const cargar = () => new Promise((ok, mal) => {
+    if (window.L) return ok();
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = ok; s.onerror = mal; document.head.appendChild(s);
+  });
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    cargar().then(() => {
+      const L = window.L;
+      const m = L.map($('[data-lienzo]', mapa), { center: [-34.9150, -54.8565], zoom: 15, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m);
+      const icono = L.divIcon({ className: '', html: `<div class="pin"><span class="pin__onda"></span><span class="pin__pata"></span><span class="pin__placa perf">${svgCrab()}</span></div>`, iconSize: [64, 84], iconAnchor: [32, 84] });
+      L.marker(P, { icon: icono, title: 'La Posta Beach Hotel', keyboard: false }).addTo(m);
+    }).catch(() => { mapa.innerHTML = '<a class="link" style="position:absolute;inset:0;display:grid;place-items:center" href="https://www.google.com/maps/search/?api=1&query=-34.915853%2C-54.857928" target="_blank" rel="noopener">Ver el mapa en Google Maps</a>'; });
+  }, { rootMargin: '400px 0px' }).observe(mapa);
+}
