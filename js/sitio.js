@@ -164,6 +164,12 @@ $$('[data-filtro]').forEach(b => b.addEventListener('click', () => {
   $$('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const f = b.dataset.filtro;
   $$('.hab').forEach(h => h.classList.toggle('fuera', !!f && !h.dataset.tags.split(' ').includes(f)));
+  // en el celu las habitaciones van en fila: se desliza hasta la primera que coincide
+  const fila = $('.habs__grilla');
+  if (fila && fila.scrollWidth > fila.clientWidth + 4) {
+    const primera = $$('.hab', fila).find(h => !h.classList.contains('fuera'));
+    if (primera) fila.scrollTo({ left: primera.offsetLeft - $$('.hab', fila)[0].offsetLeft, behavior: 'smooth' });
+  }
 }));
 
 /* ---------- fechas: tocás llegada y salida, sale la cuenta y el WhatsApp ---------- */
@@ -309,11 +315,18 @@ document.addEventListener('click', (e) => {
 
 /* ---------- botón fijo Reservar: aparece pasado el hero, se esconde en las habitaciones ---------- */
 const fijo = $('.fijo');
-const vis = { hero: true, habs: false, pie: false, wow: false };
-function actualizarFijo() { fijo.classList.toggle('ve', !vis.hero && !vis.habs && !vis.pie && !vis.wow && !$$('dialog').some(d => d.open)); }
+const vis = { hero: true, habs: false, pie: false };
+function actualizarFijo() { fijo.classList.toggle('ve', !vis.hero && !vis.pie && !tapaWow() && !$$('dialog').some(d => d.open)); }
 const ioF = new IntersectionObserver(es => es.forEach(e => { vis[e.target.dataset.zona] = e.isIntersecting; }) || actualizarFijo(), { threshold: [0, .15] });
 const zona = (el, z) => { if (el) { el.dataset.zona = z; ioF.observe(el); } };
-zona(hb, 'hero'); zona($('.habs__grilla'), 'habs'); zona($('.pie'), 'pie'); zona($('.correo__acc'), 'wow');
+zona(hb, 'hero'); zona($('.habs__grilla'), 'habs'); zona($('.pie'), 'pie');
+// sobre los botones del WOW se esconde solo si quedarían tapados (franja de abajo de la pantalla)
+const zonasTapables = () => $$('.correo__acc, .hab__acc, .filtro, .pliego, .postal');
+function tapaWow() {
+  const fr = fijo.getBoundingClientRect(), x0 = innerWidth / 2 - 140, x1 = innerWidth / 2 + 140, dentro = innerWidth < 768;
+  return zonasTapables().some(a => { const r = a.getBoundingClientRect(); const enX = dentro ? (r.right > x0 && r.left < x1) : (r.right > innerWidth - 260); return enX && r.top < innerHeight - 4 && r.bottom > innerHeight - 120; });
+}
+let rafF = 0; addEventListener('scroll', () => { if (!rafF) rafF = requestAnimationFrame(() => { rafF = 0; actualizarFijo(); }); }, { passive: true });
 new IntersectionObserver(() => actualizarFijo()).observe(document.body);
 
 /* celu: las habitaciones en fila, puntitos abajo */
