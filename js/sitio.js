@@ -321,7 +321,7 @@ const ioF = new IntersectionObserver(es => es.forEach(e => { vis[e.target.datase
 const zona = (el, z) => { if (el) { el.dataset.zona = z; ioF.observe(el); } };
 zona(hb, 'hero'); zona($('.habs__grilla'), 'habs'); zona($('.pie'), 'pie');
 // sobre los botones del WOW se esconde solo si quedarían tapados (franja de abajo de la pantalla)
-const zonasTapables = () => $$('.correo__acc, .hab__acc, .filtro, .pliego, .postal');
+const zonasTapables = () => $$(innerWidth >= 768 ? '.correo__acc, .hab, .filtro, .pliego, .postal' : '.correo__acc, .hab__acc, .filtro, .pliego, .postal');
 function tapaWow() {
   const fr = fijo.getBoundingClientRect(), x0 = innerWidth / 2 - 140, x1 = innerWidth / 2 + 140, dentro = innerWidth < 768;
   return zonasTapables().some(a => { const r = a.getBoundingClientRect(); const enX = dentro ? (r.right > x0 && r.left < x1) : (r.right > innerWidth - 260); return enX && r.top < innerHeight - 4 && r.bottom > innerHeight - 120; });

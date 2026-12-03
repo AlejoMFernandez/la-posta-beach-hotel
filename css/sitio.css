@@ -234,3 +234,9 @@ html.dialogo,html.dialogo body{overflow:hidden}
   .hb .matasellos{width:min(12vw,240px)}
 }
 @media (max-width:767px){.postal .matasellos{width:150px;right:-40px;top:6px}}
+@media (max-width:767px){
+  .postal__dorso{overflow:clip}
+  .postal__titulo{padding-right:34px}
+  .correo__acc .placa{white-space:nowrap;padding:0 18px;letter-spacing:.12em}
+  .correo__acc{gap:14px}
+}
